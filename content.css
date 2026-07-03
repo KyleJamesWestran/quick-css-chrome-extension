@@ -1,0 +1,265 @@
+/* All UI is prefixed qcss- and given a very high z-index so it sits above the page.
+   pointer-events:none keeps the overlay from stealing the hover from the page. */
+
+.qcss-highlight {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid rgba(46, 204, 113, 0.9);
+  background: rgba(46, 204, 113, 0.12);
+  border-radius: 0;
+  transition: all 0.04s ease-out;
+  display: none;
+}
+
+/* Box-model overlay: a click-through, full-viewport layer holding the coloured
+   margin / border / padding / content regions. */
+.qcss-boxmodel {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  display: none;
+}
+.qcss-bm {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+.qcss-bm-margin {
+  background: rgba(246, 178, 107, 0.5);
+}
+.qcss-bm-border {
+  background: rgba(255, 229, 153, 0.6);
+}
+.qcss-bm-padding {
+  background: rgba(147, 196, 125, 0.55);
+}
+.qcss-bm-content {
+  background: rgba(111, 168, 220, 0.4);
+  outline: 1px dashed rgba(111, 168, 220, 0.9);
+  outline-offset: -1px;
+}
+/* Size labels sit centred in each region; a chip keeps them legible over any
+   background and when the band is too thin to contain the text. */
+.qcss-bm-label {
+  font: 600 10px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #1a1a1a;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 3px;
+  padding: 1px 3px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.qcss-panel {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 320px;
+  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #e6e6e6;
+  background: rgba(20, 22, 28, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  padding: 10px 12px;
+  display: none;
+  overflow-wrap: anywhere;
+}
+
+.qcss-tag {
+  font-weight: 700;
+  color: #61dafb;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  /* Long Tailwind class lists can be huge — cap the header to a few lines. */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.qcss-tag .qcss-dim {
+  color: #8a93a3;
+  font-weight: 400;
+}
+
+.qcss-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1px 0;
+}
+.qcss-key {
+  color: #9aa4b2;
+  white-space: nowrap;
+  flex: none;
+}
+.qcss-val {
+  color: #f2f2f2;
+  text-align: right;
+  flex: 1;
+  min-width: 0; /* let the column shrink so its content wraps instead of overflowing */
+  display: flex;
+  flex-wrap: wrap; /* chips + value wrap to new lines rather than spilling out */
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 6px;
+}
+.qcss-vtext {
+  min-width: 0;
+  overflow-wrap: anywhere; /* break long tokens (rgba(...) shadows) at any point */
+}
+
+.qcss-var {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(187, 134, 252, 0.16);
+  border: 1px solid rgba(187, 134, 252, 0.4);
+  color: #d7b6ff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.qcss-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex: none;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+
+.qcss-hint {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #6b7280;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qcss-hint-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Box-model toggle chip. It re-enables pointer events even while the rest of the
+   panel is click-through, so it works during plain hover as well as when pinned. */
+.qcss-bm-toggle {
+  pointer-events: auto;
+  cursor: pointer;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #b7c0cf;
+  white-space: nowrap;
+  user-select: none;
+}
+.qcss-bm-toggle:hover {
+  border-color: rgba(97, 218, 251, 0.5);
+  color: #e6e6e6;
+}
+.qcss-bm-toggle .qcss-bm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7280;
+  flex: none;
+}
+.qcss-bm-toggle.qcss-on {
+  border-color: rgba(46, 204, 113, 0.6);
+  background: rgba(46, 204, 113, 0.16);
+  color: #eafff2;
+}
+.qcss-bm-toggle.qcss-on .qcss-bm-dot {
+  background: #2ecc71;
+  box-shadow: 0 0 6px rgba(46, 204, 113, 0.8);
+}
+
+/* When pinned, the panel becomes interactive so values can be clicked & edited. */
+.qcss-panel.qcss-pinned {
+  pointer-events: auto;
+  border-color: rgba(97, 218, 251, 0.5);
+}
+.qcss-pinned .qcss-val[data-prop],
+.qcss-pinned .qcss-val[data-content] {
+  cursor: pointer;
+  border-radius: 3px;
+}
+.qcss-pinned .qcss-val[data-prop]:hover,
+.qcss-pinned .qcss-val[data-content]:hover {
+  background: rgba(97, 218, 251, 0.16);
+  box-shadow: 0 0 0 2px rgba(97, 218, 251, 0.16);
+}
+
+.qcss-editing {
+  display: block;
+}
+.qcss-editor {
+  margin-top: 4px;
+}
+.qcss-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: #fff;
+  background: #0e1014;
+  border: 1px solid rgba(97, 218, 251, 0.6);
+  border-radius: 5px;
+  padding: 4px 7px;
+  outline: none;
+}
+.qcss-textarea {
+  resize: vertical;
+  min-height: 28px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.qcss-suggest {
+  margin-top: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: rgba(10, 12, 16, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.qcss-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.qcss-opt:hover,
+.qcss-opt.qcss-active {
+  background: rgba(97, 218, 251, 0.18);
+}
+.qcss-opt-t {
+  color: #e8e8e8;
+  white-space: nowrap;
+}
+.qcss-opt-h {
+  margin-left: auto;
+  color: #7c8597;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
